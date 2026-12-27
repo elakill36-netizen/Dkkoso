@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#18283d">
+  <title>Coastline City — Вечерний заезд</title>
+  <script type="module" crossorigin src="./assets/index-DxGw9NHx.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DAzuXuuA.css">
+</head>
+<body>
+  <canvas id="game" aria-label="Трёхмерный город Coastline City"></canvas>
+  <main id="hud" hidden>
+    <div class="navigation">
+      <canvas id="map" width="320" height="320" aria-label="Мини-карта"></canvas>
+      <div id="district"></div>
+    </div>
+    <div class="mission">
+      <div class="mission-title"><i></i><strong id="mission-name"></strong></div>
+      <div><span id="progress"></span> · <span id="distance"></span></div>
+    </div>
+    <div class="status">
+      <div class="tools">
+        <button data-action="camera" aria-label="Сменить камеру"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg></button>
+        <button data-action="pause" aria-label="Пауза"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg></button>
+      </div>
+      <strong id="money">$0</strong>
+      <div id="wanted" aria-label="Уровень розыска"></div>
+      <progress id="capture" max="3" value="0" hidden></progress>
+    </div>
+    <div id="toast" role="status"></div>
+    <div id="stick" aria-label="Джойстик"><span id="knob"></span></div>
+    <div id="speed"><strong id="speed-value">0</strong><small>км/ч</small></div>
+    <div class="controls">
+      <button id="enter" data-action="enter">Выйти</button>
+      <button class="drive-only brake" data-hold="brake">Ручник</button>
+      <button class="drive-only reverse" data-hold="reverse" aria-label="Тормоз и задний ход"><svg viewBox="0 0 24 24"><path d="m5 8 7 7 7-7"/></svg><span>Тормоз</span></button>
+      <button class="drive-only gas" data-hold="gas" aria-label="Газ"><svg viewBox="0 0 24 24"><path d="m5 16 7-7 7 7M5 10l7-7 7 7"/></svg><span>Газ</span></button>
+      <button class="walk-only run" data-hold="run">Бег</button>
+    </div>
+  </main>
+  <section id="menu">
+    <div class="menu-content">
+      <div class="sun-mark" aria-hidden="true"></div>
+      <h1>Coastline<br>City</h1>
+      <p id="intro">Набережная, вечерний трафик и три маршрута через город.</p>
+      <button id="start" disabled>Загрузка города…</button>
+      <button id="reset" hidden>Вернуться на набережную</button>
+      <label class="quality"><input type="checkbox" id="quality"> Улучшенные тени</label>
+      <p class="hint" id="hint">Слева — руль, справа — педали. Проведи пальцем по экрану, чтобы осмотреться.</p>
+    </div>
+  </section>
+</body>
+</html>
